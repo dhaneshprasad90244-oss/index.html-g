@@ -1,0 +1,1307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FanBase - Social Community</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #3156c9;
+  --dark: #17213c;
+  --bg: #f3f5fb;
+  --white: #ffffff;
+  --muted: #78839a;
+  --border: #e6eaf2;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+}
+
+/* HEADER */
+
+header {
+  background: var(--white);
+  padding: 14px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #0000000b;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.logo span {
+  color: #ff8b42;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-right button {
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 10px 17px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* MAIN LAYOUT */
+
+.container {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 15px #17213c08;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  height: fit-content;
+  position: sticky;
+  top: 85px;
+}
+
+.profile-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #e7ecff;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.sidebar h3 {
+  margin-bottom: 5px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.menu {
+  margin-top: 20px;
+}
+
+.menu div {
+  padding: 13px;
+  border-radius: 9px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.menu div:hover {
+  background: #eef1ff;
+  color: var(--primary);
+}
+
+/* AUTH */
+
+#auth {
+  max-width: 430px;
+  margin: 65px auto;
+}
+
+#auth h2 {
+  margin-bottom: 8px;
+}
+
+#auth p {
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin: 8px 0;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--primary);
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.btn {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn:hover {
+  opacity: .9;
+}
+
+.full {
+  width: 100%;
+}
+
+.secondary {
+  background: #edf0fa;
+  color: var(--dark);
+}
+
+.status {
+  font-size: 13px;
+  margin-top: 12px;
+  color: var(--primary);
+}
+
+/* COMPOSER */
+
+.composer-title {
+  margin-bottom: 15px;
+}
+
+.file-label {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 14px;
+  cursor: pointer;
+  margin: 8px 0;
+}
+
+#file {
+  display: none;
+}
+
+#preview {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.post-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* SEARCH */
+
+.search-box {
+  display: flex;
+  gap: 8px;
+}
+
+.search-box input {
+  margin: 0;
+}
+
+.search-box button {
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 0 16px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* POSTS */
+
+.post {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 15px #17213c08;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #e8edff;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.post-text {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+}
+
+.post-image {
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f7f8fc;
+}
+
+.post-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.action {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #64708a;
+  font-weight: bold;
+}
+
+.action:hover {
+  background: #f0f2fa;
+}
+
+.action.liked {
+  color: #e83d65;
+}
+
+.delete-btn {
+  border: none;
+  background: #fff0f0;
+  color: #d93636;
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.comment-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.comment-area input {
+  margin: 0;
+}
+
+.comment-area button {
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 0 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.comments {
+  margin-top: 12px;
+}
+
+.comment {
+  background: #f4f6fb;
+  padding: 10px;
+  border-radius: 9px;
+  margin-top: 7px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px 15px;
+  color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 10px;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .sidebar .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .sidebar .menu div {
+    padding: 9px;
+  }
+
+  header {
+    padding: 13px 4%;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .container {
+    margin-top: 15px;
+  }
+
+  .post, .card {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌐 Fan<span>Base</span></div>
+
+  <div class="header-right">
+    <span id="headerUser" class="muted"></span>
+    <button id="logout" class="hidden">Logout</button>
+  </div>
+</header>
+
+<!-- LOGIN / SIGNUP -->
+
+<section id="auth" class="card">
+  <h2>Welcome to FanBase 👋</h2>
+  <p>Connect, share and discover your community.</p>
+
+  <input id="email" type="email"
+    placeholder="Email address" autocomplete="email">
+
+  <input id="password" type="password"
+    placeholder="Password" autocomplete="current-password">
+
+  <button id="signup" class="btn full">
+    Create Account
+  </button>
+
+  <button id="login" class="btn secondary full">
+    Login
+  </button>
+
+  <p id="authStatus" class="status"></p>
+</section>
+
+<!-- MAIN WEBSITE -->
+
+<main id="app" class="container hidden">
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar card">
+
+      <div class="profile-icon">👤</div>
+
+      <h3 id="profileName">FanBase Member</h3>
+      <p id="profileEmail" class="muted"></p>
+
+      <div class="menu">
+        <div onclick="showAllPosts()">🏠 Home</div>
+        <div onclick="focusComposer()">✏️ Create Post</div>
+        <div onclick="focusSearch()">🔍 Search</div>
+      </div>
+
+    </aside>
+
+    <!-- FEED -->
+
+    <section>
+
+      <!-- POST CREATOR -->
+
+      <div class="card" id="composer">
+
+        <h2 class="composer-title">Create a Post ✨</h2>
+
+        <textarea id="message"
+          placeholder="What's happening in your world?"></textarea>
+
+        <div class="post-tools">
+
+          <label for="file" class="file-label">
+            📷 Add Photo
+          </label>
+
+          <button id="share" class="btn">
+            Share Post 🚀
+          </button>
+
+        </div>
+
+        <input type="file" id="file"
+          accept="image/jpeg,image/png,image/webp">
+
+        <img id="preview" class="hidden" alt="Image preview">
+
+        <p id="postStatus" class="status"></p>
+
+      </div>
+
+      <!-- SEARCH -->
+
+      <div class="card" id="searchArea">
+
+        <h3>Community Feed 🌍</h3>
+
+        <div class="search-box" style="margin-top:13px">
+          <input id="search" type="search"
+            placeholder="Search posts...">
+          <button id="searchBtn">Search</button>
+        </div>
+
+        <button id="clearSearch"
+          class="action">Clear Search</button>
+
+      </div>
+
+      <!-- POSTS -->
+
+      <div id="feed">
+        <div class="empty">Loading posts...</div>
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  © 2026 FanBase | Built for the Community ❤️
+</footer>
+
+<script type="module">
+
+// ======================================
+// FIREBASE IMPORTS
+// ======================================
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  doc,
+  deleteDoc,
+  updateDoc,
+  arrayUnion,
+  arrayRemove,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  deleteObject
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
+
+
+// ======================================
+// FIREBASE CONFIGURATION
+// ======================================
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDzK2cSlYN63wijChuLoeKDsOJau6dtXHQ",
+  authDomain: "fanbase18-virat.firebaseapp.com",
+  projectId: "fanbase18-virat",
+  storageBucket: "fanbase18-virat.firebasestorage.app",
+  messagingSenderId: "839461341486",
+  appId: "1:839461341486:web:78d3b73b50d562d19fd2bf",
+  measurementId: "G-WGT5LB6SN1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+
+// ======================================
+// SHORTCUTS
+// ======================================
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let allPosts = [];
+let unsubscribeFeed = null;
+let selectedFile = null;
+let activeSearch = "";
+
+
+// ======================================
+// SIGNUP
+// ======================================
+
+$("signup").onclick = async () => {
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    $("authStatus").textContent =
+      "Please enter email and password.";
+    return;
+  }
+
+  try {
+
+    $("authStatus").textContent = "Creating account...";
+
+    await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    $("authStatus").textContent =
+      "Account created successfully!";
+
+  } catch(error) {
+
+    $("authStatus").textContent = error.message;
+
+  }
+
+};
+
+
+// ======================================
+// LOGIN
+// ======================================
+
+$("login").onclick = async () => {
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    $("authStatus").textContent =
+      "Enter your login details.";
+    return;
+  }
+
+  try {
+
+    $("authStatus").textContent = "Logging in...";
+
+    await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+  } catch(error) {
+
+    $("authStatus").textContent = error.message;
+
+  }
+
+};
+
+
+// ======================================
+// LOGOUT
+// ======================================
+
+$("logout").onclick = async () => {
+
+  try {
+    await signOut(auth);
+  } catch(error) {
+    alert(error.message);
+  }
+
+};
+
+
+// ======================================
+// AUTH STATE
+// ======================================
+
+onAuthStateChanged(auth, user => {
+
+  currentUser = user;
+
+  $("auth").classList.toggle("hidden", !!user);
+  $("app").classList.toggle("hidden", !user);
+  $("logout").classList.toggle("hidden", !user);
+
+  if (unsubscribeFeed) {
+    unsubscribeFeed();
+    unsubscribeFeed = null;
+  }
+
+  if (!user) {
+
+    $("feed").innerHTML =
+      '<div class="empty">Please log in to see posts.</div>';
+
+    $("headerUser").textContent = "";
+    return;
+
+  }
+
+  const name = user.email.split("@")[0];
+
+  $("profileName").textContent = name;
+  $("profileEmail").textContent = user.email;
+  $("headerUser").textContent = name;
+
+  loadPosts();
+
+});
+
+
+// ======================================
+// LOAD POSTS
+// ======================================
+
+function loadPosts() {
+
+  const q = query(
+    collection(db, "posts"),
+    orderBy("createdAt", "desc")
+  );
+
+  unsubscribeFeed = onSnapshot(q, snapshot => {
+
+    allPosts = [];
+
+    snapshot.forEach(item => {
+
+      allPosts.push({
+        id: item.id,
+        ...item.data()
+      });
+
+    });
+
+    renderPosts();
+
+  }, error => {
+
+    $("feed").textContent =
+      "Feed error: " + error.message;
+
+  });
+
+}
+
+
+// ======================================
+// RENDER POSTS
+// ======================================
+
+function renderPosts() {
+
+  $("feed").replaceChildren();
+
+  const filtered = allPosts.filter(post => {
+
+    const text = (post.message || "").toLowerCase();
+    const author = (post.author || "").toLowerCase();
+
+    return text.includes(activeSearch) ||
+           author.includes(activeSearch);
+
+  });
+
+  if (filtered.length === 0) {
+
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = activeSearch
+      ? "No matching posts found."
+      : "No posts yet. Be the first to share!";
+
+    $("feed").append(empty);
+    return;
+
+  }
+
+  filtered.forEach(post => {
+
+    const card = document.createElement("article");
+    card.className = "post";
+
+    // HEADER
+
+    const header = document.createElement("div");
+    header.className = "post-header";
+
+    const authorBox = document.createElement("div");
+    authorBox.className = "author";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent =
+      (post.author || "F").charAt(0).toUpperCase();
+
+    const info = document.createElement("div");
+
+    const author = document.createElement("strong");
+    author.textContent = post.author || "FanBase Member";
+
+    const time = document.createElement("div");
+    time.className = "muted";
+
+    if (post.createdAt?.toDate) {
+      time.textContent =
+        post.createdAt.toDate().toLocaleString();
+    } else {
+      time.textContent = "Just now";
+    }
+
+    info.append(author, time);
+    authorBox.append(avatar, info);
+    header.append(authorBox);
+
+    // DELETE BUTTON
+
+    if (post.uid === currentUser.uid) {
+
+      const remove = document.createElement("button");
+      remove.className = "delete-btn";
+      remove.textContent = "Delete";
+
+      remove.onclick = () => deletePost(post);
+
+      header.append(remove);
+
+    }
+
+    card.append(header);
+
+    // MESSAGE
+
+    if (post.message) {
+
+      const message = document.createElement("p");
+      message.className = "post-text";
+      message.textContent = post.message;
+
+      card.append(message);
+
+    }
+
+    // IMAGE
+
+    if (post.fileURL) {
+
+      const image = document.createElement("img");
+      image.className = "post-image";
+      image.src = post.fileURL;
+      image.alt = "Community photo";
+      image.loading = "lazy";
+
+      card.append(image);
+
+    }
+
+    // LIKE AND COMMENT COUNTS
+
+    const likes = Array.isArray(post.likes)
+      ? post.likes : [];
+
+    const comments = Array.isArray(post.comments)
+      ? post.comments : [];
+
+    const actions = document.createElement("div");
+    actions.className = "post-actions";
+
+    const likeButton = document.createElement("button");
+    likeButton.className = "action";
+
+    const hasLiked = likes.includes(currentUser.uid);
+
+    likeButton.textContent =
+      (hasLiked ? "❤️ " : "🤍 ") +
+      "Like (" + likes.length + ")";
+
+    if (hasLiked) likeButton.classList.add("liked");
+
+    likeButton.onclick = () => toggleLike(post);
+
+    const commentCount = document.createElement("span");
+    commentCount.className = "action";
+    commentCount.textContent =
+      "💬 Comments (" + comments.length + ")";
+
+    actions.append(likeButton, commentCount);
+    card.append(actions);
+
+    // COMMENT LIST
+
+    const commentList = document.createElement("div");
+    commentList.className = "comments";
+
+    comments.forEach(comment => {
+
+      const item = document.createElement("div");
+      item.className = "comment";
+
+      const strong = document.createElement("strong");
+      strong.textContent = comment.author || "Member";
+
+      const text = document.createElement("span");
+      text.textContent = ": " + comment.text;
+
+      item.append(strong, text);
+      commentList.append(item);
+
+    });
+
+    card.append(commentList);
+
+    // COMMENT INPUT
+
+    const commentArea = document.createElement("div");
+    commentArea.className = "comment-area";
+
+    const commentInput = document.createElement("input");
+    commentInput.placeholder = "Write a comment...";
+    commentInput.maxLength = 500;
+
+    const commentButton = document.createElement("button");
+    commentButton.textContent = "Send";
+
+    commentButton.onclick = () => {
+
+      addComment(post, commentInput.value);
+
+    };
+
+    commentInput.addEventListener("keydown", event => {
+
+      if (event.key === "Enter") {
+        addComment(post, commentInput.value);
+      }
+
+    });
+
+    commentArea.append(commentInput, commentButton);
+    card.append(commentArea);
+
+    $("feed").append(card);
+
+  });
+
+}
+
+
+// ======================================
+// LIKE / UNLIKE
+// ======================================
+
+async function toggleLike(post) {
+
+  const postRef = doc(db, "posts", post.id);
+
+  const likes = Array.isArray(post.likes)
+    ? post.likes : [];
+
+  try {
+
+    if (likes.includes(currentUser.uid)) {
+
+      await updateDoc(postRef, {
+        likes: arrayRemove(currentUser.uid)
+      });
+
+    } else {
+
+      await updateDoc(postRef, {
+        likes: arrayUnion(currentUser.uid)
+      });
+
+    }
+
+  } catch(error) {
+
+    alert("Like failed: " + error.message);
+
+  }
+
+}
+
+
+// ======================================
+// ADD COMMENT
+// ======================================
+
+async function addComment(post, value) {
+
+  const text = value.trim();
+
+  if (!text) return;
+
+  if (text.length > 500) {
+    alert("Comment is too long.");
+    return;
+  }
+
+  const postRef = doc(db, "posts", post.id);
+
+  const comment = {
+    uid: currentUser.uid,
+    author: currentUser.email.split("@")[0],
+    text: text,
+    time: Date.now()
+  };
+
+  try {
+
+    await updateDoc(postRef, {
+      comments: arrayUnion(comment)
+    });
+
+  } catch(error) {
+
+    alert("Comment failed: " + error.message);
+
+  }
+
+}
+
+
+// ======================================
+// DELETE POST
+// ======================================
+
+async function deletePost(post) {
+
+  if (post.uid !== currentUser.uid) return;
+
+  const confirmed = confirm(
+    "Are you sure you want to delete this post?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+
+    await deleteDoc(doc(db, "posts", post.id));
+
+    if (post.storagePath) {
+
+      try {
+
+        await deleteObject(
+          ref(storage, post.storagePath)
+        );
+
+      } catch(error) {
+        console.warn("Image cleanup failed:", error);
+      }
+
+    }
+
+  } catch(error) {
+
+    alert("Delete failed: " + error.message);
+
+  }
+
+}
+
+
+// ======================================
+// IMAGE PREVIEW
+// ======================================
+
+$("file").onchange = () => {
+
+  const file = $("file").files[0];
+
+  selectedFile = file || null;
+
+  if (!file) {
+
+    $("preview").classList.add("hidden");
+    $("preview").removeAttribute("src");
+    return;
+
+  }
+
+  if (!file.type.startsWith("image/")) {
+
+    alert("Please select an image.");
+    $("file").value = "";
+    selectedFile = null;
+    return;
+
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+
+    alert("Image must be smaller than 5 MB.");
+    $("file").value = "";
+    selectedFile = null;
+    return;
+
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = event => {
+
+    $("preview").src = event.target.result;
+    $("preview").classList.remove("hidden");
+
+  };
+
+  reader.readAsDataURL(file);
+
+};
+
+
+// ======================================
+// CREATE POST
+// ======================================
+
+$("share").onclick = async () => {
+
+  if (!currentUser) return;
+
+  const message = $("message").value.trim();
+  const file = selectedFile;
+
+  if (!message && !file) {
+
+    alert("Write something or select an image.");
+    return;
+
+  }
+
+  try {
+
+    $("share").disabled = true;
+    $("share").textContent = "Sharing...";
+    $("postStatus").textContent = "Uploading your post...";
+
+    let fileURL = "";
+    let storagePath = "";
+
+    // IMAGE UPLOAD
+
+    if (file) {
+
+      const safeName = file.name.replace(
+        /[^a-zA-Z0-9._-]/g, "_"
+      );
+
+      storagePath =
+        "uploads/" + currentUser.uid + "/" +
+        Date.now() + "_" + safeName;
+
+      const fileRef = ref(storage, storagePath);
+
+      await uploadBytes(fileRef, file);
+
+      fileURL = await getDownloadURL(fileRef);
+
+    }
+
+    // SAVE POST
+
+    await addDoc(collection(db, "posts"), {
+
+      uid: currentUser.uid,
+      author: currentUser.email.split("@")[0],
+      message: message,
+
+      fileURL: fileURL,
+      storagePath: storagePath,
+
+      likes: [],
+      comments: [],
+
+      createdAt: serverTimestamp()
+
+    });
+
+    $("message").value = "";
+    $("file").value = "";
+    $("preview").classList.add("hidden");
+    $("preview").removeAttribute("src");
+
+    selectedFile = null;
+
+    $("postStatus").textContent =
+      "Your post was shared successfully! 🎉";
+
+  } catch(error) {
+
+    $("postStatus").textContent =
+      "Error: " + error.message;
+
+  } finally {
+
+    $("share").disabled = false;
+    $("share").textContent = "Share Post 🚀";
+
+  }
+
+};
+
+
+// ======================================
+// SEARCH
+// ======================================
+
+function performSearch() {
+
+  activeSearch = $("search").value.trim().toLowerCase();
+  renderPosts();
+
+}
+
+$("searchBtn").onclick = performSearch;
+
+$("search").addEventListener("input", performSearch);
+
+$("clearSearch").onclick = () => {
+
+  $("search").value = "";
+  activeSearch = "";
+  renderPosts();
+
+};
+
+
+// ======================================
+// SIDEBAR NAVIGATION
+// ======================================
+
+window.showAllPosts = () => {
+
+  $("search").value = "";
+  activeSearch = "";
+  renderPosts();
+
+  $("searchArea").scrollIntoView({
+    behavior: "smooth"
+  });
+
+};
+
+window.focusComposer = () => {
+
+  $("composer").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  $("message").focus();
+
+};
+
+window.focusSearch = () => {
+
+  $("searchArea").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  $("search").focus();
+
+};
+
+</script>
+
+</body>
+</html>
