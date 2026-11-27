@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FanBase</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f4fa;
+  color: #202b43;
+}
+header {
+  background: #263d80;
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 { margin: 0; }
+main { max-width: 750px; margin: 30px auto; padding: 15px; }
+.box, .post {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #00000010;
+}
+input, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #d5dbea;
+  border-radius: 8px;
+  font-size: 15px;
+}
+textarea { min-height: 90px; }
+button {
+  background: #3455a4;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { background: #263d80; }
+img.shared {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  margin-top: 12px;
+}
+small { color: #667085; }
+#feed { margin-top: 25px; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌐 FanBase</h1>
+  <button id="logout" style="width:auto" class="hidden">
+    Logout
+  </button>
+</header>
+
+<main>
+  <section class="box" id="auth">
+    <h2>Welcome to FanBase</h2>
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password">
+    <button id="signup">Create Account</button>
+    <button id="login">Login</button>
+    <p id="status"></p>
+  </section>
+
+  <section class="box hidden" id="composer">
+    <h2>Create a Post</h2>
+    <textarea id="message" placeholder="What's on your mind?"></textarea>
+    <label>Share a photo or file:</label>
+    <input type="file" id="file">
+    <button id="post">Share with FanBase</button>
+    <p id="uploadStatus"></p>
+  </section>
+
+  <h2>Community Feed</h2>
+  <div id="feed">Please log in to see posts.</div>
+</main>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+ getFirestore, collection, addDoc,
+ onSnapshot, query, orderBy, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+import {
+ getStorage, ref, uploadBytes, getDownloadURL
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
+
+// Replace these values with your Firebase project settings.
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_STORAGE_BUCKET",
+ messagingSenderId: "YOUR_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+const $ = id => document.getElementById(id);
+
+$("signup").onclick = async () => {
+ try {
+  await createUserWithEmailAndPassword(
+   auth, $("email").value, $("password").value
+  );
+  $("status").textContent = "Account created!";
+ } catch(e) {
+  $("status").textContent = e.message;
+ }
+};
+
+$("login").onclick = async () => {
+ try {
+  await signInWithEmailAndPassword(
+   auth, $("email").value, $("password").value
+  );
+ } catch(e) {
+  $("status").textContent = e.message;
+ }
+};
+
+$("logout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, user => {
+ $("auth").classList.toggle("hidden", !!user);
+ $("composer").classList.toggle("hidden", !user);
+ $("logout").classList.toggle("hidden", !user);
+
+ if (!user) {
+  $("feed").textContent = "Please log in to see posts.";
+  return;
+ }
+
+ const q = query(
+  collection(db, "posts"),
+  orderBy("createdAt", "desc")
+ );
+
+ onSnapshot(q, snapshot => {
+  $("feed").replaceChildren();
+
+  snapshot.forEach(doc => {
+   const p = doc.data();
+   const card = document.createElement("article");
+   card.className = "post";
+
+   const author = document.createElement("strong");
+   author.textContent = p.author || "FanBase Member";
+
+   const message = document.createElement("p");
+   message.textContent = p.message || "";
+
+   card.append(author, message);
+
+   if (p.fileURL && p.fileType?.startsWith("image/")) {
+    const img = document.createElement("img");
+    img.src = p.fileURL;
+    img.alt = "Shared photo";
+    img.className = "shared";
+    card.append(img);
+   } else if (p.fileURL) {
+    const link = document.createElement("a");
+    link.href = p.fileURL;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "📎 " + p.fileName;
+    card.append(link);
+   }
+
+   $("feed").append(card);
+  });
+ }, error => {
+  $("feed").textContent = error.message;
+ });
+});
+
+$("post").onclick = async () => {
+ const user = auth.currentUser;
+ if (!user) return;
+
+ const message = $("message").value.trim();
+ const file = $("file").files[0];
+
+ if (!message && !file) {
+  alert("Write a message or select a file.");
+  return;
+ }
+
+ try {
+  $("uploadStatus").textContent = "Sharing...";
+
+  let fileURL = "";
+  let fileName = "";
+  let fileType = "";
+
+  if (file) {
+   if (file.size > 10 * 1024 * 1024) {
+    throw new Error("File must be under 10 MB.");
+   }
+
+   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+   const path = `uploads/${user.uid}/${Date.now()}_${safeName}`;
+   const fileRef = ref(storage, path);
+
+   await uploadBytes(fileRef, file);
+   fileURL = await getDownloadURL(fileRef);
+   fileName = file.name;
+   fileType = file.type;
+  }
+
+  await addDoc(collection(db, "posts"), {
+   uid: user.uid,
+   author: user.email,
+   message,
+   fileURL,
+   fileName,
+   fileType,
+   createdAt: serverTimestamp()
+  });
+
+  $("message").value = "";
+  $("file").value = "";
+  $("uploadStatus").textContent = "Successfully shared!";
+ } catch(e) {
+  $("uploadStatus").textContent = e.message;
+ }
+};
+</script>
+</body>
+</html>
