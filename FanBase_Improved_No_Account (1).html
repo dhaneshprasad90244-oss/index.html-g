@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3156c9">
+<title>FanBase — Your Community</title>
+<style>
+:root{--primary:#3156c9;--primary2:#6b7ff0;--ink:#17213c;--muted:#78839a;--bg:#f3f5fb;--card:#fff;--line:#e6eaf2;--danger:#d93636;--shadow:0 8px 28px #17213c0c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px max(4%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:var(--primary)}.logo span{color:#ff8b42}
+.header-actions{display:flex;align-items:center;gap:10px}.user-chip{color:var(--muted);font-size:14px}
+.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--primary);color:white;font-weight:750;transition:.18s;box-shadow:0 4px 12px #3156c926}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.secondary{background:#edf0fa;color:var(--ink);box-shadow:none}.btn.danger{background:#fff0f0;color:var(--danger);box-shadow:none}
+.container{max-width:1180px;margin:28px auto;padding:0 18px}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:22px;align-items:start}
+.card,.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.sidebar{position:sticky;top:86px}.profile-icon{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#e7ecff,#fff0e6);display:grid;place-items:center;font-size:30px;margin-bottom:12px}
+.sidebar h3{font-size:18px}.muted{color:var(--muted);font-size:13px}
+.menu{display:grid;gap:6px;margin-top:22px}.menu button{text-align:left;border:0;background:transparent;padding:12px;border-radius:11px;color:#52607a;font-weight:650}.menu button:hover,.menu button.active{background:#eef1ff;color:var(--primary)}
+.feed-column{min-width:0}.composer-title{margin-bottom:12px;font-size:20px}
+textarea,input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfcff;color:var(--ink);outline:none}
+textarea{min-height:105px;resize:vertical}textarea:focus,input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #3156c916}
+.composer-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.file-label{color:var(--primary);font-weight:700;cursor:pointer;font-size:14px}#file{display:none}
+#preview{display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin-top:12px}
+.status{font-size:13px;color:var(--primary);margin-top:9px;min-height:18px}
+.feed-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 12px}
+.search-row{display:flex;gap:8px;margin-top:12px}.search-row input{min-width:0}
+.post{margin-bottom:15px;padding:19px}.post-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.author{display:flex;align-items:center;gap:10px;min-width:0}.avatar{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:#e8edff;color:var(--primary);display:grid;place-items:center;font-weight:850}
+.author-name{font-weight:800}.post-time{font-size:12px;color:var(--muted)}
+.post-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 13px}
+.post-image{width:100%;max-height:470px;object-fit:contain;background:#f7f8fc;border-radius:13px;display:block}
+.post-actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:13px}
+.action{border:0;background:#f5f6fb;color:#58647b;padding:8px 12px;border-radius:9px;font-weight:700}.action:hover{background:#edf0fa}.action.liked{color:#e83d65;background:#fff0f4}
+.comment-list{margin-top:10px;display:grid;gap:7px}.comment{background:#f5f6fb;padding:9px 11px;border-radius:10px;font-size:14px;overflow-wrap:anywhere}
+.comment-form{display:flex;gap:8px;margin-top:11px}.comment-form input{min-width:0;padding:10px}.comment-form button{border:0;background:var(--primary);color:white;border-radius:10px;padding:0 14px;font-weight:700}
+.empty{text-align:center;padding:42px 15px;color:var(--muted);background:white;border:1px dashed #d9deeb;border-radius:16px}
+footer{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.modal-backdrop{position:fixed;inset:0;background:#10182b88;display:grid;place-items:center;padding:18px;z-index:20}
+.modal{width:min(420px,100%);background:white;padding:24px;border-radius:18px;box-shadow:0 20px 70px #0003}.modal h2{margin-bottom:7px}.modal p{color:var(--muted);font-size:14px;margin-bottom:15px}.modal .btn{width:100%;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17213c;color:white;padding:11px 16px;border-radius:12px;z-index:30;box-shadow:var(--shadow);font-size:14px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{position:static;padding:15px}.sidebar-head{display:flex;align-items:center;gap:12px}.profile-icon{margin:0;width:48px;height:48px;border-radius:15px;font-size:23px}.menu{display:flex;flex-wrap:wrap;margin-top:13px}.menu button{padding:9px 11px}.container{margin:16px auto;padding:0 12px}.card,.post{padding:15px}header{padding:12px 4%}.logo{font-size:22px}.user-chip{display:none}}
+@media(max-width:420px){.search-row{flex-direction:column}.search-row .btn{width:100%}.header-actions .btn{padding:9px 11px}.comment-form button{padding:0 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🌐 Fan<span>Base</span></div>
+  <div class="header-actions"><span class="user-chip" id="headerUser"></span><button class="btn secondary" id="changeName">Change name</button></div>
+</header>
+
+<main class="container">
+  <div class="layout">
+    <aside class="sidebar card">
+      <div class="sidebar-head">
+        <div class="profile-icon">👤</div>
+        <div><h3 id="profileName">FanBase Member</h3><p class="muted">Your community profile</p></div>
+      </div>
+      <nav class="menu">
+        <button class="active" id="homeNav">🏠 Home</button>
+        <button id="createNav">✏️ Create post</button>
+        <button id="searchNav">🔍 Search</button>
+        <button id="clearNav">🧹 Clear feed search</button>
+      </nav>
+      <p class="muted" style="margin:16px 8px 0">Posts are saved on this device in this browser.</p>
+    </aside>
+
+    <section class="feed-column">
+      <div class="card" id="composer">
+        <h2 class="composer-title">Create a post ✨</h2>
+        <textarea id="message" maxlength="2000" placeholder="What's happening in your world?"></textarea>
+        <div class="composer-tools">
+          <label for="file" class="file-label">📷 Add photo (up to 2 MB)</label>
+          <button class="btn" id="share">Share post 🚀</button>
+        </div>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+        <img id="preview" class="hidden" alt="Selected image preview">
+        <p class="status" id="postStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="feed-top"><div><h2>Community feed 🌍</h2><p class="muted">See what's happening</p></div></div>
+      <div class="card" style="padding:15px;margin-bottom:15px">
+        <div class="search-row"><input id="search" type="search" placeholder="Search posts or people..." aria-label="Search posts"><button class="btn" id="searchBtn">Search</button></div>
+      </div>
+      <div id="feed" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<footer>© 2026 FanBase · Built for the community ❤️</footer>
+
+<div class="modal-backdrop" id="nameModal">
+  <div class="modal">
+    <h2>Welcome to FanBase 👋</h2>
+    <p>Choose a display name to start. No email, password, or account is needed.</p>
+    <input id="nameInput" maxlength="24" placeholder="Your display name" autocomplete="nickname">
+    <button class="btn" id="saveName">Continue to FanBase</button>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const STORE_KEY = "fanbase_local_v2";
+  const USER_KEY = "fanbase_display_name";
+  let displayName = "";
+  let posts = [];
+  let selectedImage = "";
+  let searchTerm = "";
+  let toastTimer;
+
+  function notify(message) {
+    $("toast").textContent = message;
+    $("toast").classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 2400);
+  }
+  function safeLoad() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+      return Array.isArray(data) ? data.filter(p => p && typeof p.id === "string") : [];
+    } catch { return []; }
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(posts));
+      return true;
+    } catch {
+      notify("Browser storage is full. Remove a photo or delete older posts.");
+      return false;
+    }
+  }
+  function makeId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+  }
+  function escapeText(value) {
+    return String(value ?? "");
+  }
+  function formatDate(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "Just now" : date.toLocaleString();
+  }
+  function updateProfile() {
+    $("profileName").textContent = displayName;
+    $("headerUser").textContent = "Hi, " + displayName;
+  }
+  function openNameModal() {
+    $("nameInput").value = displayName;
+    $("nameModal").classList.remove("hidden");
+    setTimeout(() => $("nameInput").focus(), 0);
+  }
+  function setName() {
+    const value = $("nameInput").value.trim().replace(/\s+/g, " ");
+    if (!value) { notify("Please enter a display name."); return; }
+    displayName = value.slice(0, 24);
+    localStorage.setItem(USER_KEY, displayName);
+    updateProfile();
+    $("nameModal").classList.add("hidden");
+  }
+
+  function addElement(parent, tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+
+  function render() {
+    const feed = $("feed");
+    feed.replaceChildren();
+    const filtered = posts.filter(post => {
+      const haystack = (post.message || "") + " " + (post.author || "");
+      return haystack.toLowerCase().includes(searchTerm);
+    });
+    if (!filtered.length) {
+      addElement(feed, "div", "empty", searchTerm ? "No matching posts found." : "No posts yet. Be the first to share!");
+      return;
+    }
+    filtered.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+    for (const post of filtered) {
+      const card = addElement(feed, "article", "post");
+      const header = addElement(card, "div", "post-header");
+      const authorBox = addElement(header, "div", "author");
+      addElement(authorBox, "div", "avatar", (post.author || "F").charAt(0).toUpperCase());
+      const info = addElement(authorBox, "div");
+      addElement(info, "div", "author-name", post.author || "FanBase Member");
+      addElement(info, "div", "post-time", formatDate(post.createdAt));
+      if (post.author === displayName) {
+        const del = addElement(header, "button", "btn danger", "Delete");
+        del.type = "button";
+        del.addEventListener("click", () => deletePost(post.id));
+      }
+      if (post.message) addElement(card, "p", "post-text", post.message);
+      if (post.image) {
+        const img = addElement(card, "img", "post-image");
+        img.src = post.image;
+        img.alt = "Photo shared by " + (post.author || "a member");
+        img.loading = "lazy";
+      }
+      const actions = addElement(card, "div", "post-actions");
+      const liked = Array.isArray(post.likes) && post.likes.includes(displayName);
+      const like = addElement(actions, "button", "action" + (liked ? " liked" : ""), (liked ? "❤️" : "🤍") + " Like (" + (post.likes || []).length + ")");
+      like.type = "button";
+      like.addEventListener("click", () => toggleLike(post.id));
+
+      const comments = Array.isArray(post.comments) ? post.comments : [];
+      addElement(actions, "span", "action", "💬 Comments (" + comments.length + ")");
+      const commentList = addElement(card, "div", "comment-list");
+      comments.forEach(comment => {
+        const line = addElement(commentList, "div", "comment");
+        const strong = addElement(line, "strong", "", (comment.author || "Member") + ": ");
+        addElement(line, "span", "", comment.text || "");
+      });
+      const form = addElement(card, "form", "comment-form");
+      const input = addElement(form, "input");
+      input.placeholder = "Write a comment...";
+      input.maxLength = 300;
+      input.setAttribute("aria-label", "Write a comment");
+      const send = addElement(form, "button", "", "Send");
+      send.type = "submit";
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        addComment(post.id, input.value);
+      });
+    }
+  }
+
+  function toggleLike(id) {
+    const post = posts.find(p => p.id === id);
+    if (!post) return;
+    post.likes = Array.isArray(post.likes) ? post.likes : [];
+    const index = post.likes.indexOf(displayName);
+    if (index >= 0) post.likes.splice(index, 1);
+    else post.likes.push(displayName);
+    if (save()) render();
+  }
+  function addComment(id, value) {
+    const text = value.trim();
+    if (!text) return;
+    const post = posts.find(p => p.id === id);
+    if (!post) return;
+    post.comments = Array.isArray(post.comments) ? post.comments : [];
+    if (post.comments.length >= 100) { notify("This post has reached the comment limit."); return; }
+    post.comments.push({author: displayName, text: text.slice(0,300), createdAt: Date.now()});
+    if (save()) render();
+  }
+  function deletePost(id) {
+    const post = posts.find(p => p.id === id);
+    if (!post || post.author !== displayName) return;
+    if (!confirm("Delete this post from this browser?")) return;
+    posts = posts.filter(p => p.id !== id);
+    if (save()) { render(); notify("Post deleted."); }
+  }
+  function sharePost() {
+    const message = $("message").value.trim();
+    if (!message && !selectedImage) { notify("Write something or choose a photo first."); return; }
+    const post = {id: makeId(), author: displayName, message: message.slice(0,2000), image: selectedImage, likes: [], comments: [], createdAt: Date.now()};
+    posts.unshift(post);
+    if (save()) {
+      $("message").value = "";
+      $("file").value = "";
+      selectedImage = "";
+      $("preview").removeAttribute("src");
+      $("preview").classList.add("hidden");
+      $("postStatus").textContent = "Your post has been shared!";
+      searchTerm = "";
+      $("search").value = "";
+      render();
+      notify("Post shared successfully!");
+    } else {
+      posts.shift();
+    }
+  }
+
+  $("file").addEventListener("change", () => {
+    const file = $("file").files && $("file").files[0];
+    selectedImage = "";
+    $("preview").classList.add("hidden");
+    if (!file) return;
+    const allowed = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowed.includes(file.type)) { $("file").value = ""; notify("Choose a JPG, PNG, or WebP image."); return; }
+    if (file.size > 2 * 1024 * 1024) { $("file").value = ""; notify("Image must be 2 MB or smaller."); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      selectedImage = String(reader.result || "");
+      $("preview").src = selectedImage;
+      $("preview").classList.remove("hidden");
+    };
+    reader.onerror = () => notify("Could not read that image.");
+    reader.readAsDataURL(file);
+  });
+  $("share").addEventListener("click", sharePost);
+  $("searchBtn").addEventListener("click", () => { searchTerm = $("search").value.trim().toLowerCase(); render(); });
+  $("search").addEventListener("input", () => { searchTerm = $("search").value.trim().toLowerCase(); render(); });
+  $("homeNav").addEventListener("click", () => { $("search").value = ""; searchTerm = ""; render(); window.scrollTo({top:0,behavior:"smooth"}); });
+  $("createNav").addEventListener("click", () => { $("composer").scrollIntoView({behavior:"smooth"}); $("message").focus(); });
+  $("searchNav").addEventListener("click", () => { $("search").focus(); $("search").scrollIntoView({behavior:"smooth",block:"center"}); });
+  $("clearNav").addEventListener("click", () => { $("search").value = ""; searchTerm = ""; render(); });
+  $("changeName").addEventListener("click", openNameModal);
+  $("saveName").addEventListener("click", setName);
+  $("nameInput").addEventListener("keydown", e => { if (e.key === "Enter") setName(); });
+
+  posts = safeLoad();
+  displayName = localStorage.getItem(USER_KEY) || "";
+  if (displayName) { updateProfile(); $("nameModal").classList.add("hidden"); }
+  else openNameModal();
+  render();
+})();
+</script>
+</body>
+</html>
